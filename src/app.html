@@ -2317,14 +2317,14 @@ html.installed .top { transition: padding-left .3s cubic-bezier(.2, .8, .2, 1); 
   // Opens a new issue on GitHub with the build and macOS version filled in. Nothing else about the person's
   // videos or files goes in: issues there are public.
   const BUILD = "@@BUILD@@";
-  const ISSUES = "https://github.com/nobodyme/spotframe/issues";
+  const ISSUES = "https://github.com/thatnaveenguy/spotframe/issues";
   async function reportBug() {
     const r = await S.desk.childProcess.exec("sw_vers -productVersion", { timeout: 5000 }).catch(() => null);
     const macos = r && r.code === 0 ? r.stdout.trim() : "";
     const q = new URLSearchParams({ template: "bug.yml", build: BUILD });
     if (/^[0-9.]+$/.test(macos)) q.set("macos", macos);
     const o = await S.desk.childProcess.exec(`open '${ISSUES}/new?${q}'`, { timeout: 15000 }).catch(() => null);
-    if (!o || o.code !== 0) toast("Couldn't open your browser. Report bugs at github.com/nobodyme/spotframe/issues", 8000);
+    if (!o || o.code !== 0) toast("Couldn't open your browser. Report bugs at github.com/thatnaveenguy/spotframe/issues", 8000);
   }
   $("bugBtn").onclick = () => reportBug();
 

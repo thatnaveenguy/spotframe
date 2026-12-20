@@ -63,7 +63,7 @@ Spotframe replaces that with a native review deck: you mark the frame, and Claud
 ### Step 1 — Get the code
 
 ```bash
-git clone https://github.com/nobodyme/spotframe.git
+git clone https://github.com/thatnaveenguy/spotframe.git
 cd spotframe
 ```
 
